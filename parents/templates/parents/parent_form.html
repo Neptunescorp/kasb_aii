@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-7">
+        
+        <!-- Sarlavha qismi -->
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <h2 class="fw-bold text-dark mb-1">
+                    <i class="fa-solid fa-user-tie text-primary me-2"></i> Ota-ona ma'lumotlari
+                </h2>
+                <p class="text-muted small mb-0">Yangi ota-ona qo'shish yoki mavjud ma'lumotlarni tahrirlash.</p>
+            </div>
+            <a href="{% url 'parent_list' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                <i class="fa-solid fa-arrow-left me-1"></i> Orqaga qaytish
+            </a>
+        </div>
+
+        <!-- Forma kartasi -->
+        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+            <form method="post" class="needs-validation" novalidate>
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="alert alert-danger rounded-3 border-0 small py-3 px-4 mb-4">
+                        <i class="fa-solid fa-circle-exclamation me-1"></i> Iltimos, quyidagi xatoliklarni to'g'rilang:
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+
+                <!-- Forma maydonlari -->
+                <div class="mb-4">
+                    {{ form.as_p }}
+                </div>
+
+                <!-- Saqlash va bekor qilish tugmalari -->
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                    <a href="{% url 'parent_list' %}" class="btn btn-light border px-4 py-2 rounded-pill fw-medium">
+                        Bekor qilish
+                    </a>
+                    <button type="submit" class="btn btn-success px-4 py-2 rounded-pill fw-medium shadow-sm">
+                        <i class="fa-solid fa-check me-1"></i> Ma'lumotlarni saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Django form elementlariga avtomatik Bootstrap sinflarini qo'shish
+    document.addEventListener("DOMContentLoaded", function() {
+        const formInputs = document.querySelectorAll('input, select, textarea');
+        formInputs.forEach(element => {
+            if (element.type !== 'checkbox' && element.type !== 'radio' && element.type !== 'submit') {
+                element.classList.add('form-control', 'rounded-3', 'mb-3');
+            } else if (element.type === 'checkbox') {
+                element.classList.add('form-check-input', 'me-2');
+            }
+        });
+        
+        // Forma yorliqlari (labels) uchun uslub berish
+        const formParagraphs = document.querySelectorAll('form p');
+        formParagraphs.forEach(p => {
+            const label = p.querySelector('label');
+            if (label) {
+                label.classList.add('form-label', 'fw-semibold', 'text-secondary', 'small');
+            }
+        });
+    });
+</script>
+{% endblock %}

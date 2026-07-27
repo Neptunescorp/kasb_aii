@@ -1,39 +1,102 @@
 {% extends "base.html" %}
 
 {% block content %}
+<div class="container-fluid px-0">
 
-<h2>{{ object.first_name }} {{ object.last_name }}</h2>
+    <!-- Sarlavha qismi -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">
+                <i class="fa-solid fa-child text-primary me-2"></i> {{ object.first_name }} {{ object.last_name }}
+            </h2>
+            <p class="text-muted small mb-0">Tarbiyalanuvchi haqida batafsil ma'lumot.</p>
+        </div>
+        <a href="{% url 'student_list' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+            <i class="fa-solid fa-arrow-left me-1"></i> Orqaga qaytish
+        </a>
+    </div>
 
-{% if object.photo %}
-<img src="{{ object.photo.url }}" width="200" class="mb-3 rounded">
-{% endif %}
+    <div class="row g-4">
+        <!-- Rasm va asosiy profil kartasi -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-white h-100">
+                <div class="mb-3">
+                    {% if object.photo %}
+                        <img src="{{ object.photo.url }}" alt="{{ object.first_name }}" class="rounded-circle object-fit-cover shadow-sm border" width="150" height="150">
+                    {% else %}
+                        <div class="d-inline-flex align-items-center justify-content-center bg-light text-secondary rounded-circle border shadow-sm mx-auto" style="width: 150px; height: 150px;">
+                            <i class="fa-solid fa-child fs-1"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                <h4 class="fw-bold text-dark mb-1">{{ object.first_name }} {{ object.last_name }}</h4>
+                <p class="text-muted small mb-3">Tarbiyalanuvchi</p>
 
-<ul class="list-group">
+                {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+                    <div class="d-flex justify-content-center gap-2 mt-auto pt-3 border-top">
+                        <a href="{% url 'student_edit' object.pk %}" class="btn btn-outline-warning btn-sm rounded-pill px-3 fw-medium">
+                            <i class="fa-solid fa-pen-to-square me-1"></i> Tahrirlash
+                        </a>
+                        <a href="{% url 'student_delete' object.pk %}" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-medium">
+                            <i class="fa-solid fa-trash-can me-1"></i> O'chirish
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
 
-<li class="list-group-item">
-<strong>Gender:</strong> {{ object.gender }}
-</li>
+        <!-- Batafsil ma'lumotlar ro'yxati -->
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold text-dark mb-4">
+                    <i class="fa-solid fa-circle-info text-primary me-2"></i> Shaxsiy va bog'lanish ma'lumotlari
+                </h5>
 
-<li class="list-group-item">
-<strong>Date of Birth:</strong> {{ object.date_of_birth }}
-</li>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center">
+                        <span class="text-secondary fw-semibold small text-uppercase">Jinsi</span>
+                        <span class="fw-medium text-dark">
+                            <i class="fa-solid fa-venus-mars text-primary me-1"></i> {{ object.gender|default:"Ko'rsatilmagan" }}
+                        </span>
+                    </li>
 
-<li class="list-group-item">
-<strong>Parent:</strong> {{ object.parent_name }}
-</li>
+                    <li class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center">
+                        <span class="text-secondary fw-semibold small text-uppercase">Tug'ilgan sana</span>
+                        <span class="fw-medium text-dark">
+                            <i class="fa-regular fa-calendar-days text-secondary me-1"></i> {{ object.date_of_birth|date:"d M Y"|default:"Ko'rsatilmagan" }}
+                        </span>
+                    </li>
 
-<li class="list-group-item">
-<strong>Phone:</strong> {{ object.parent_phone }}
-</li>
+                    <li class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center">
+                        <span class="text-secondary fw-semibold small text-uppercase">Ota-ona (Vasiy)</span>
+                        <span class="fw-medium text-dark">
+                            <i class="fa-solid fa-user-tie text-secondary me-1"></i> {{ object.parent_name|default:"Ko'rsatilmagan" }}
+                        </span>
+                    </li>
 
-<li class="list-group-item">
-<strong>Address:</strong> {{ object.address }}
-</li>
+                    <li class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center">
+                        <span class="text-secondary fw-semibold small text-uppercase">Telefon raqami</span>
+                        <span class="fw-medium text-dark">
+                            {% if object.parent_phone %}
+                                <a href="tel:{{ object.parent_phone }}" class="text-decoration-none text-dark hover-primary">
+                                    <i class="fa-solid fa-phone text-success me-1"></i> {{ object.parent_phone }}
+                                </a>
+                            {% else %}
+                                <span class="text-secondary">-</span>
+                            {% endif %}
+                        </span>
+                    </li>
 
-</ul>
+                    <li class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center border-0">
+                        <span class="text-secondary fw-semibold small text-uppercase">Manzil</span>
+                        <span class="fw-medium text-dark text-end">
+                            <i class="fa-solid fa-location-dot text-danger me-1"></i> {{ object.address|default:"Manzil kiritilmagan" }}
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
 
-<a href="{% url 'student_list' %}" class="btn btn-primary mt-3">
-Back
-</a>
-
+</div>
 {% endblock %}

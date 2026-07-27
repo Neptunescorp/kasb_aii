@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid px-0">
+
+    <!-- Sarlavha qismi -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">
+                <i class="fa-solid fa-user-tie text-primary me-2"></i> Ota-onalar
+            </h2>
+            <p class="text-muted small mb-0">Bog'cha tarbiyalanuvchilarining ota-onalari ro'yxati va aloqa ma'lumotlari.</p>
+        </div>
+
+        {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+            <a href="{% url 'parent_add' %}" class="btn btn-primary rounded-pill px-4 shadow-sm fw-medium d-inline-flex align-items-center gap-2">
+                <i class="fa-solid fa-plus"></i> Yangi ota-ona qo'shish
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- Jadval kartasi -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-uppercase fs-7 text-secondary fw-bold border-bottom">
+                    <tr>
+                        <th class="py-3 px-4">Foydalanuvchi nomi</th>
+                        <th class="py-3 px-3">Farzandi (O'quvchi)</th>
+                        <th class="py-3 px-3">Telefon raqami</th>
+                        {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+                            <th class="py-3 px-4 text-end">Amallar</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for parent in parents %}
+                        <tr>
+                            <td class="py-3 px-4 fw-semibold text-dark">
+                                <i class="fa-regular fa-user text-primary me-2"></i> {{ parent.user.username }}
+                            </td>
+                            <td class="py-3 px-3 text-muted">
+                                {% if parent.student %}
+                                    <span class="badge bg-light text-dark border fw-normal px-2.5 py-1.5 rounded-pill">
+                                        <i class="fa-solid fa-child me-1 text-primary"></i> {{ parent.student }}
+                                    </span>
+                                {% else %}
+                                    <span class="text-secondary">-</span>
+                                {% endif %}
+                            </td>
+                            <td class="py-3 px-3 text-muted small">
+                                {% if parent.phone %}
+                                    <i class="fa-solid fa-phone me-1 text-secondary"></i> {{ parent.phone }}
+                                {% else %}
+                                    <span class="text-secondary">-</span>
+                                {% endif %}
+                            </td>
+
+                            {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+                                <td class="py-3 px-4 text-end">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a href="{% url 'parent_edit' parent.pk %}" class="btn btn-outline-warning btn-sm rounded-pill px-3 fw-medium d-inline-flex align-items-center gap-1">
+                                            <i class="fa-solid fa-pen-to-square"></i> Tahrirlash
+                                        </a>
+                                        <a href="{% url 'parent_delete' parent.pk %}" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-medium d-inline-flex align-items-center gap-1">
+                                            <i class="fa-solid fa-trash-can"></i> O'chirish
+                                        </a>
+                                    </div>
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="{% if request.user.role == 'ADMIN' or request.user.role == 'TEACHER' %}4{% else %}3{% endif %}" class="text-center py-5">
+                                <div class="text-muted py-4">
+                                    <i class="fa-regular fa-folder-open fs-1 mb-3 text-secondary opacity-50"></i>
+                                    <p class="mb-0 fw-medium">Hozircha ota-onalar topilmadi.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-white">
+            
+            <!-- Ogohlantirish belgisi -->
+            <div class="mb-3">
+                <div class="d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger rounded-circle" style="width: 64px; height: 64px;">
+                    <i class="fa-solid fa-triangle-exclamation fs-3"></i>
+                </div>
+            </div>
+
+            <!-- Sarlavha va matn -->
+            <h3 class="fw-bold text-dark mb-2">Ota-onani o'chirish</h3>
+            <p class="text-muted mb-4">
+                Ushbu ota-ona ma'lumotlarini o'chirib yuborishni xohlaysizmi?<br>
+                <span class="small text-secondary">Bu amalni ortga qaytarib bo'lmaydi.</span>
+            </p>
+
+            <!-- Tasdiqlash shakli (Form) -->
+            <form method="post" class="d-flex justify-content-center gap-3">
+                {% csrf_token %}
+                <a href="{% url 'parent_list' %}" class="btn btn-light border px-4 py-2 rounded-pill fw-medium">
+                    Bekor qilish
+                </a>
+                <button type="submit" class="btn btn-danger px-4 py-2 rounded-pill fw-medium shadow-sm">
+                    Ha, o'chirish
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,101 +1,117 @@
 {% extends "base.html" %}
 
 {% block content %}
+<div class="container-fluid px-0">
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- Sarlavha qismi -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">
+                <i class="fa-solid fa-people-roof text-primary me-2"></i> Guruhlarni boshqarish
+            </h2>
+            <p class="text-muted small mb-0">Bog'chadagi mavjud guruhlar va ularning ko'rsatkichlarini kuzatib boring.</p>
+        </div>
 
-    <h2>🏫 Classroom Management</h2>
+        {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+            <a href="{% url 'classroom_add' %}" class="btn btn-primary rounded-pill px-4 shadow-sm fw-medium d-inline-flex align-items-center gap-2">
+                <i class="fa-solid fa-plus"></i> Yangi guruh qo'shish
+            </a>
+        {% endif %}
+    </div>
 
-    <a href="{% url 'classroom_add' %}" class="btn btn-success">
-        ➕ Add Classroom
-    </a>
+    <!-- Statistik kartochkalar -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle fs-4" style="width: 50px; height: 50px;">
+                        <i class="fa-solid fa-people-roof"></i>
+                    </div>
+                    <div>
+                        <span class="text-secondary small fw-semibold text-uppercase">Jami guruhlar</span>
+                        <h3 class="fw-bold text-dark mb-0">{{ total_classrooms }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-</div>
-
-<div class="row mb-4">
-
-    <div class="col-md-3">
-        <div class="card text-bg-primary shadow">
-            <div class="card-body text-center">
-                <h5>Total Classrooms</h5>
-                <h2>{{ total_classrooms }}</h2>
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success rounded-circle fs-4" style="width: 50px; height: 50px;">
+                        <i class="fa-solid fa-check-to-slot"></i>
+                    </div>
+                    <div>
+                        <span class="text-secondary small fw-semibold text-uppercase">Faol guruhlar</span>
+                        <h3 class="fw-bold text-dark mb-0">{{ active_classrooms }}</h3>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="col-md-3">
-        <div class="card text-bg-success shadow">
-            <div class="card-body text-center">
-                <h5>Active Classrooms</h5>
-                <h2>{{ active_classrooms }}</h2>
-            </div>
+    <!-- Jadval kartasi -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-uppercase fs-7 text-secondary fw-bold border-bottom">
+                    <tr>
+                        <th class="py-3 px-4">Guruh nomi</th>
+                        <th class="py-3 px-3">Yosh guruhi</th>
+                        <th class="py-3 px-3">O'qituvchi</th>
+                        <th class="py-3 px-3">Sig'imi</th>
+                        {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+                            <th class="py-3 px-4 text-end">Amallar</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for classroom in classrooms %}
+                        <tr>
+                            <td class="py-3 px-4 fw-semibold text-dark">
+                                <a href="{% url 'classroom_detail' classroom.pk %}" class="text-decoration-none text-dark hover-primary d-inline-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-graduation-cap text-primary"></i> {{ classroom.name }}
+                                </a>
+                            </td>
+                            <td class="py-3 px-3 text-muted small">
+                                <span class="badge bg-light text-secondary border fw-normal px-2.5 py-1.5 rounded-pill">
+                                    {{ classroom.age_group }}
+                                </span>
+                            </td>
+                            <td class="py-3 px-3 text-muted">
+                                <i class="fa-regular fa-user me-1 text-secondary"></i> {{ classroom.teacher }}
+                            </td>
+                            <td class="py-3 px-3 fw-medium text-dark">
+                                <i class="fa-solid fa-users me-1 text-secondary"></i> {{ classroom.capacity }} nafar
+                            </td>
+
+                            {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+                                <td class="py-3 px-4 text-end">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a href="{% url 'classroom_edit' classroom.pk %}" class="btn btn-outline-warning btn-sm rounded-pill px-3 fw-medium d-inline-flex align-items-center gap-1">
+                                            <i class="fa-solid fa-pen-to-square"></i> Tahrirlash
+                                        </a>
+                                        <a href="{% url 'classroom_delete' classroom.pk %}" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-medium d-inline-flex align-items-center gap-1">
+                                            <i class="fa-solid fa-trash-can"></i> O'chirish
+                                        </a>
+                                    </div>
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="{% if request.user.role == 'ADMIN' or request.user.role == 'TEACHER' %}5{% else %}4{% endif %}" class="text-center py-5">
+                                <div class="text-muted py-4">
+                                    <i class="fa-regular fa-folder-open fs-1 mb-3 text-secondary opacity-50"></i>
+                                    <p class="mb-0 fw-medium">Hozircha guruhlar topilmadi.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
     </div>
 
 </div>
-
-<table class="table table-striped table-hover">
-
-    <thead class="table-dark">
-
-    <tr>
-        <th>Name</th>
-        <th>Age Group</th>
-        <th>Teacher</th>
-        <th>Capacity</th>
-        <th>Actions</th>
-    </tr>
-
-    </thead>
-
-    <tbody>
-
-    {% for classroom in classrooms %}
-
-    <tr>
-
-        <td>
-            <a href="{% url 'classroom_detail' classroom.pk %}">
-                {{ classroom.name }}
-            </a>
-        </td>
-
-        <td>{{ classroom.age_group }}</td>
-
-        <td>{{ classroom.teacher }}</td>
-
-        <td>{{ classroom.capacity }}</td>
-
-        <td>
-
-            <a href="{% url 'classroom_edit' classroom.pk %}"
-               class="btn btn-warning btn-sm">
-                Edit
-            </a>
-
-            <a href="{% url 'classroom_delete' classroom.pk %}"
-               class="btn btn-danger btn-sm">
-                Delete
-            </a>
-
-        </td>
-
-    </tr>
-
-    {% empty %}
-
-    <tr>
-
-        <td colspan="5" class="text-center">
-            No classrooms found.
-        </td>
-
-    </tr>
-
-    {% endfor %}
-
-    </tbody>
-
-</table>
-
 {% endblock %}

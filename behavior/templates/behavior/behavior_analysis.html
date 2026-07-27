@@ -2,83 +2,188 @@
 
 {% block content %}
 
-<h2>🤖 AI Child Analysis</h2>
+<div class="container-fluid px-0">
 
-<hr>
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="fa-solid fa-robot text-primary me-2"></i>
+                Sun'iy intellekt orqali tahlil
+            </h2>
 
-<h3>
+            <p class="text-muted mb-0">
+                Bolaning rivojlanish ko'rsatkichlari, xulq-atvori va ehtimoliy kasbiy yo'nalishlari bo'yicha AI hisoboti.
+            </p>
+        </div>
 
-{{ student.first_name }}
-{{ student.last_name }}
+        <a href="javascript:history.back()"
+           class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="fa-solid fa-arrow-left me-2"></i>
+            Orqaga qaytish
+        </a>
+    </div>
 
-</h3>
+    <!-- Student Information -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
 
-<p>
+        <div class="card-body p-4">
 
-Classroom:
-<strong>{{ student.classroom }}</strong>
+            <div class="d-flex align-items-center">
 
-</p>
+                {% if student.photo %}
+                    <img
+                        src="{{ student.photo.url }}"
+                        class="rounded-circle border shadow-sm me-3"
+                        width="75"
+                        height="75"
+                        style="object-fit:cover;"
+                    >
+                {% else %}
+                    <div
+                        class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center me-3"
+                        style="width:75px;height:75px;"
+                    >
+                        <i class="fa-solid fa-child fs-2"></i>
+                    </div>
+                {% endif %}
 
-<hr>
+                <div>
 
-<h4>Behavior History</h4>
+                    <h3 class="fw-bold mb-1">
+                        {{ student.first_name }} {{ student.last_name }}
+                    </h3>
 
-<table class="table table-striped">
+                    <p class="mb-1 text-muted">
+                        <strong>Guruh:</strong>
+                        {{ student.classroom|default:"Belgilanmagan" }}
+                    </p>
 
-<tr>
+                    {% if student.date_of_birth %}
+                    <p class="mb-0 text-muted">
+                        <strong>Tug'ilgan sana:</strong>
+                        {{ student.date_of_birth }}
+                    </p>
+                    {% endif %}
 
-<th>Date</th>
-<th>Communication</th>
-<th>Confidence</th>
-<th>Creativity</th>
-<th>Teamwork</th>
+                </div>
 
-</tr>
+            </div>
 
-{% for b in behaviors %}
+        </div>
 
-<tr>
+    </div>
 
-<td>{{ b.date }}</td>
+    <!-- Behaviour History -->
 
-<td>{{ b.communication }}</td>
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
 
-<td>{{ b.confidence }}</td>
+        <div class="card-header bg-light border-0 py-3">
 
-<td>{{ b.creativity }}</td>
+            <h4 class="fw-bold mb-0">
+                <i class="fa-solid fa-chart-line text-warning me-2"></i>
+                Xulq-atvor tarixi
+            </h4>
 
-<td>{{ b.teamwork }}</td>
+        </div>
 
-</tr>
+        <div class="table-responsive">
 
-{% endfor %}
+            <table class="table table-hover align-middle mb-0">
 
-</table>
+                <thead class="table-light">
 
-<hr>
+                    <tr>
 
-<div class="card shadow">
+                        <th>Sana</th>
+                        <th>Muloqot</th>
+                        <th>O'ziga ishonch</th>
+                        <th>Ijodkorlik</th>
+                        <th>Jamoada ishlash</th>
+                        <th>Yetakchilik</th>
+                        <th>Hissiyotlarni boshqarish</th>
+                        <th>Muammoni hal qilish</th>
 
-<div class="card-header bg-primary text-white">
+                    </tr>
 
-<h4>
+                </thead>
 
-🤖 Gemini AI Analysis
+                <tbody>
 
-</h4>
+                    {% for b in behaviors %}
 
-</div>
+                    <tr>
 
-<div class="card-body">
+                        <td>{{ b.date|date:"d.m.Y" }}</td>
+                        <td>{{ b.communication }}</td>
+                        <td>{{ b.confidence }}</td>
+                        <td>{{ b.creativity }}</td>
+                        <td>{{ b.teamwork }}</td>
+                        <td>{{ b.leadership }}</td>
+                        <td>{{ b.emotional_control }}</td>
+                        <td>{{ b.problem_solving }}</td>
 
-<pre style="white-space:pre-wrap;font-family:inherit;">
+                    </tr>
 
-{{ report }}
+                    {% empty %}
 
-</pre>
+                    <tr>
 
-</div>
+                        <td colspan="8" class="text-center py-5">
+
+                            <i class="fa-regular fa-folder-open fs-1 text-secondary mb-3"></i>
+
+                            <p class="text-muted mb-0">
+                                Hozircha ushbu bola uchun xulq-atvor ma'lumotlari mavjud emas.
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- AI Report -->
+
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-header bg-primary text-white border-0 py-3">
+
+            <h4 class="fw-bold mb-0">
+
+                <i class="fa-solid fa-brain me-2"></i>
+
+                Gemini AI tahlili va tavsiyalari
+
+            </h4>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="bg-light rounded-4 p-4">
+
+                <pre
+style="white-space:pre-wrap;
+word-break:break-word;
+overflow-wrap:anywhere;
+font-family:inherit;
+font-size:15px;
+line-height:1.8;">{{ report }}</pre>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 

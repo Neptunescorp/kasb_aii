@@ -13,8 +13,10 @@ from accounts.decorators import teacher_required
 
 from students.models import Student
 from .models import Behavior
-from .ai import generate_progress_report
-from .ai_service import generate_ai_analysis
+from .ai import (
+    generate_progress_report,
+    generate_ai_analysis,
+)
 
 
 @teacher_required

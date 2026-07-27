@@ -1,99 +1,83 @@
 {% extends "base.html" %}
 
 {% block content %}
+<div class="container-fluid px-0">
 
-<h2>Take Attendance</h2>
+    <!-- Sarlavha qismi -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">
+                <i class="fa-solid fa-clipboard-user text-primary me-2"></i> Davomat olish
+            </h2>
+            <p class="text-muted small mb-0">Guruhni tanlang va bolalarning kunlik davomatini belgileb chiqing.</p>
+        </div>
+        <a href="{% url 'attendance_list' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+            <i class="fa-solid fa-arrow-left me-1"></i> Orqaga qaytish
+        </a>
+    </div>
 
-<form method="get">
+    <!-- Guruhni tanlash kartasi -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+        <form method="get">
+            <label class="form-label fw-semibold text-secondary small">Guruhni tanlang</label>
+            <select name="classroom" class="form-select rounded-3 mb-0" onchange="this.form.submit()">
+                <option value="">Guruhni tanlang...</option>
+                {% for classroom in classrooms %}
+                    <option value="{{ classroom.id }}" {% if request.GET.classroom == classroom.id|stringformat:"s" %}selected{% endif %}>
+                        {{ classroom.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
 
-<label>Select Classroom</label>
+    {% if students %}
+        <!-- Davomat jadvali kartasi -->
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="classroom" value="{{ request.GET.classroom }}">
 
-<select
-name="classroom"
-class="form-select mb-3"
-onchange="this.form.submit()">
+                <div class="p-4 border-bottom bg-light">
+                    <label class="form-label fw-semibold text-secondary small mb-2">Sanani belgilang</label>
+                    <input type="date" name="date" value="{{ today|date:'Y-m-d' }}" class="form-control rounded-3 w-auto" required>
+                </div>
 
-<option value="">Choose Classroom</option>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light text-uppercase fs-7 text-secondary fw-bold border-bottom">
+                            <tr>
+                                <th class="py-3 px-4">Bola ismi</th>
+                                <th class="py-3 px-4">Holati</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in students %}
+                                <tr>
+                                    <td class="py-3 px-4 fw-semibold text-dark">
+                                        <i class="fa-solid fa-child me-2 text-primary"></i> {{ student.first_name }} {{ student.last_name }}
+                                    </td>
+                                    <td class="py-3 px-4" style="max-width: 250px;">
+                                        <select name="student_{{ student.id }}" class="form-select rounded-3">
+                                            <option value="Present">Kelgan</option>
+                                            <option value="Absent">Kelmagan</option>
+                                            <option value="Late">Kechikkan</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
 
-{% for classroom in classrooms %}
+                <div class="p-4 border-top bg-light d-flex justify-content-end">
+                    <button type="submit" class="btn btn-success rounded-pill px-4 py-2 fw-medium shadow-sm">
+                        <i class="fa-solid fa-check me-1"></i> Davomatni saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+    {% endif %}
 
-<option
-value="{{ classroom.id }}"
-{% if request.GET.classroom == classroom.id|stringformat:"s" %}
-selected
-{% endif %}>
-
-{{ classroom.name }}
-
-</option>
-
-{% endfor %}
-
-</select>
-
-</form>
-
-{% if students %}
-
-<form method="post">
-
-{% csrf_token %}
-
-<input
-type="hidden"
-name="classroom"
-value="{{ request.GET.classroom }}">
-
-<input
-    type="date"
-    name="date"
-    value="{{ today|date:'Y-m-d' }}"
-    class="form-control mb-3"
-    required>
-    
-
-<table class="table">
-
-<tr>
-<th>Student</th>
-<th>Status</th>
-</tr>
-
-{% for student in students %}
-
-<tr>
-
-<td>
-{{ student.first_name }}
-{{ student.last_name }}
-</td>
-
-<td>
-
-<select
-name="student_{{ student.id }}"
-class="form-select">
-
-<option>Present</option>
-<option>Absent</option>
-<option>Late</option>
-
-</select>
-
-</td>
-
-</tr>
-
-{% endfor %}
-
-</table>
-
-<button class="btn btn-success">
-Save Attendance
-</button>
-
-</form>
-
-{% endif %}
-
+</div>
 {% endblock %}

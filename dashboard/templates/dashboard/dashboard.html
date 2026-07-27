@@ -1,298 +1,335 @@
 {% extends "base.html" %}
 
 {% block content %}
+<div class="container-fluid px-0">
 
-<h1 class="mb-4">🏫 Smart Preschool Dashboard</h1>
+    <!-- Sarlavha qismi -->
+    <div class="mb-4">
+        <h2 class="fw-bold text-dark mb-1">
+            <i class="fa-solid fa-gauge text-primary me-2"></i> Maktabgacha ta'lim platformasi
+        </h2>
+        <p class="text-muted small mb-0">Bog'chadagi asosiy ko'rsatkichlar, statistika va tezkor amallar paneli.</p>
+    </div>
 
-<div class="row g-4">
+    <!-- Asosiy statistika kartochkalari (Metrikalar) -->
+    <div class="row g-4 mb-5">
 
-    <div class="col-md-4">
-        <div class="card text-bg-primary shadow">
-            <div class="card-body text-center">
-                <h5>👦 Students</h5>
-                <h1>{{ students }}</h1>
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle fs-4" style="width: 50px; height: 50px;">
+                        <i class="fa-solid fa-children"></i>
+                    </div>
+                    <div>
+                        <span class="text-secondary small fw-semibold text-uppercase">Jami bolalar</span>
+                        <h3 class="fw-bold text-dark mb-0">{{ students }}</h3>
+                    </div>
+                </div>
             </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success rounded-circle fs-4" style="width: 50px; height: 50px;">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <div>
+                        <span class="text-secondary small fw-semibold text-uppercase">O'qituvchilar</span>
+                        <h3 class="fw-bold text-dark mb-0">{{ teachers }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-warning bg-opacity-10 text-warning rounded-circle fs-4" style="width: 50px; height: 50px;">
+                        <i class="fa-solid fa-people-roof"></i>
+                    </div>
+                    <div>
+                        <span class="text-secondary small fw-semibold text-uppercase">Guruhlar</span>
+                        <h3 class="fw-bold text-dark mb-0">{{ classrooms }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-info bg-opacity-10 text-info rounded-circle fs-4" style="width: 50px; height: 50px;">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div>
+                        <span class="text-secondary small fw-semibold text-uppercase">Bugun kelganlar</span>
+                        <h3 class="fw-bold text-dark mb-0">{{ present_today }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger rounded-circle fs-4" style="width: 50px; height: 50px;">
+                        <i class="fa-solid fa-user-xmark"></i>
+                    </div>
+                    <div>
+                        <span class="text-secondary small fw-semibold text-uppercase">Bugun kelmaganlar</span>
+                        <h3 class="fw-bold text-dark mb-0">{{ absent_today }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-secondary bg-opacity-10 text-secondary rounded-circle fs-4" style="width: 50px; height: 50px;">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div>
+                        <span class="text-secondary small fw-semibold text-uppercase">Xulq-atvor hisobotlari</span>
+                        <h3 class="fw-bold text-dark mb-0">{{ behaviors }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Jadval qismlari: Yangi qo'shilganlar va AI hisobotlar -->
+    <div class="row g-4 mb-5">
+
+        <!-- Recently Added Students -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                <div class="card-header bg-white border-0 p-4 d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-user-plus text-primary fs-5"></i>
+                    <h5 class="fw-bold text-dark mb-0">Yangi qo'shilgan tarbiyalanuvchilar</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light text-uppercase fs-7 text-secondary fw-bold border-bottom">
+                                <tr>
+                                    <th class="py-3 px-4">Ismi va familiyasi</th>
+                                    <th class="py-3 px-4">Ota-onasi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in recent_students %}
+                                    <tr>
+                                        <td class="py-3 px-4 fw-semibold text-dark">
+                                            <i class="fa-solid fa-child text-primary me-2"></i> {{ student.first_name }} {{ student.last_name }}
+                                        </td>
+                                        <td class="py-3 px-4 text-muted">
+                                            <i class="fa-solid fa-user-tie text-secondary me-1"></i> {{ student.parent_name }}
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td colspan="2" class="text-center py-5">
+                                            <div class="text-muted py-4">
+                                                <i class="fa-regular fa-folder-open fs-1 mb-3 text-secondary opacity-50"></i>
+                                                <p class="mb-0 fw-medium">Hozircha o'quvchilar yo'q.</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest AI Reports -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                <div class="card-header bg-white border-0 p-4 d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-robot text-info fs-5"></i>
+                    <h5 class="fw-bold text-dark mb-0">So'nggi sun'iy intellekt hisobotlari</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light text-uppercase fs-7 text-secondary fw-bold border-bottom">
+                                <tr>
+                                    <th class="py-3 px-4">Tarbiyalanuvchi</th>
+                                    <th class="py-3 px-3">Sana</th>
+                                    <th class="py-3 px-4 text-end">Amal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for behavior in recent_behaviors %}
+                                    <tr>
+                                        <td class="py-3 px-4 fw-semibold text-dark">
+                                            {{ behavior.student }}
+                                        </td>
+                                        <td class="py-3 px-3 text-muted small">
+                                            <i class="fa-regular fa-calendar-days me-1 text-secondary"></i> {{ behavior.date|date:"d M Y"|default:behavior.date }}
+                                        </td>
+                                        <td class="py-3 px-4 text-end">
+                                            <a href="{% url 'behavior_report' behavior.pk %}" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-medium d-inline-flex align-items-center gap-1">
+                                                <i class="fa-solid fa-eye"></i> Ko'rish
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td colspan="3" class="text-center py-5">
+                                            <div class="text-muted py-4">
+                                                <i class="fa-regular fa-folder-open fs-1 mb-3 text-secondary opacity-50"></i>
+                                                <p class="mb-0 fw-medium">Hozircha hisobotlar mavjud emas.</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions (Tezkor amallar) -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-5">
+        <h4 class="fw-bold text-dark mb-3">
+            <i class="fa-solid fa-bolt text-warning me-2"></i> Tezkor amallar
+        </h4>
+        <div class="d-flex flex-wrap gap-2">
+            {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+                <a href="{% url 'student_list' %}" class="btn btn-primary rounded-pill px-4 py-2 fw-medium shadow-sm d-inline-flex align-items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> Bolalar
+                </a>
+                <a href="{% url 'teacher_list' %}" class="btn btn-success rounded-pill px-4 py-2 fw-medium shadow-sm d-inline-flex align-items-center gap-2">
+                    <i class="fa-solid fa-chalkboard-user"></i> O'qituvchilar
+                </a>
+                <a href="{% url 'classroom_list' %}" class="btn btn-warning text-dark rounded-pill px-4 py-2 fw-medium shadow-sm d-inline-flex align-items-center gap-2">
+                    <i class="fa-solid fa-people-roof"></i> Guruhlar
+                </a>
+                <a href="/attendance/take/" class="btn btn-danger rounded-pill px-4 py-2 fw-medium shadow-sm d-inline-flex align-items-center gap-2">
+                    <i class="fa-solid fa-calendar-check"></i> Davomat olish
+                </a>
+                <a href="/behavior/add/" class="btn btn-info text-white rounded-pill px-4 py-2 fw-medium shadow-sm d-inline-flex align-items-center gap-2">
+                    <i class="fa-solid fa-star"></i> Yangi xulq-atvor
+                </a>
+            {% else %}
+                <p class="text-muted mb-0 small">Sizda tezkor amallarni bajarish huquqi cheklangan.</p>
+            {% endif %}
         </div>
     </div>
 
-    <div class="col-md-4">
-        <div class="card text-bg-success shadow">
-            <div class="card-body text-center">
-                <h5>👩 Teachers</h5>
-                <h1>{{ teachers }}</h1>
-            </div>
-        </div>
-    </div>
+    <!-- Grafika qismi (Charts) -->
+    <div class="row g-4">
 
-    <div class="col-md-4">
-        <div class="card text-bg-warning shadow">
-            <div class="card-body text-center">
-                <h5>🏫 Classrooms</h5>
-                <h1>{{ classrooms }}</h1>
+        <!-- Attendance Chart -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold text-dark mb-4 d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-chart-pie text-primary"></i> Bugungi davomat tahlili
+                </h5>
+                <div class="position-relative" style="height: 300px;">
+                    <canvas id="attendanceChart"></canvas>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="col-md-4">
-        <div class="card text-bg-info shadow">
-            <div class="card-body text-center">
-                <h5>📅 Present Today</h5>
-                <h1>{{ present_today }}</h1>
+        <!-- Behavior Scores Chart -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold text-dark mb-4 d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-chart-column text-success"></i> O'rtacha xulq-atvor ballari
+                </h5>
+                <div class="position-relative" style="height: 300px;">
+                    <canvas id="behaviorChart"></canvas>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="col-md-4">
-        <div class="card text-bg-danger shadow">
-            <div class="card-body text-center">
-                <h5>❌ Absent Today</h5>
-                <h1>{{ absent_today }}</h1>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card text-bg-secondary shadow">
-            <div class="card-body text-center">
-                <h5>⭐ Behavior Reports</h5>
-                <h1>{{ behaviors }}</h1>
-            </div>
-        </div>
     </div>
 
 </div>
-
-<hr class="my-5">
-
-<div class="row">
-
-    <div class="col-lg-6">
-
-        <div class="card shadow">
-
-            <div class="card-header">
-                <h4>👶 Recently Added Students</h4>
-            </div>
-
-            <div class="card-body">
-
-                <table class="table">
-
-                    <tr>
-                        <th>Name</th>
-                        <th>Parent</th>
-                    </tr>
-
-                    {% for student in recent_students %}
-
-                    <tr>
-                        <td>
-                            {{ student.first_name }}
-                            {{ student.last_name }}
-                        </td>
-
-                        <td>
-                            {{ student.parent_name }}
-                        </td>
-                    </tr>
-
-                    {% empty %}
-
-                    <tr>
-                        <td colspan="2">
-                            No students yet.
-                        </td>
-                    </tr>
-
-                    {% endfor %}
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-lg-6">
-
-        <div class="card shadow">
-
-            <div class="card-header">
-                <h4>🤖 Latest AI Reports</h4>
-            </div>
-
-            <div class="card-body">
-
-                <table class="table">
-
-                    <tr>
-
-                        <th>Student</th>
-                        <th>Date</th>
-                        <th></th>
-
-                    </tr>
-
-                    {% for behavior in recent_behaviors %}
-
-                    <tr>
-
-                        <td>{{ behavior.student }}</td>
-
-                        <td>{{ behavior.date }}</td>
-
-                        <td>
-
-                            <a
-                                href="{% url 'behavior_report' behavior.pk %}"
-                                class="btn btn-primary btn-sm">
-
-                                View
-
-                            </a>
-
-                        </td>
-
-                    </tr>
-
-                    {% empty %}
-
-                    <tr>
-
-                        <td colspan="3">
-                            No reports.
-                        </td>
-
-                    </tr>
-
-                    {% endfor %}
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-<hr class="my-5">
-
-<h3>⚡ Quick Actions</h3>
-
-<div class="d-flex flex-wrap gap-2">
-
-    <a href="/students/" class="btn btn-primary">
-        ➕ Students
-    </a>
-
-    <a href="/teachers/" class="btn btn-success">
-        👩 Teachers
-    </a>
-
-    <a href="/classrooms/" class="btn btn-warning">
-        🏫 Classrooms
-    </a>
-
-    <a href="/attendance/take/" class="btn btn-danger">
-        📅 Take Attendance
-    </a>
-
-    <a href="/behavior/add/" class="btn btn-info">
-        ⭐ New Behavior
-    </a>
-
-</div>
-<hr class="my-5">
-
-<div class="row">
-
-    <div class="col-lg-6">
-
-        <div class="card shadow">
-
-            <div class="card-header">
-                <h4>📅 Today's Attendance</h4>
-            </div>
-
-            <div class="card-body">
-
-                <canvas id="attendanceChart"></canvas>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-lg-6">
-
-        <div class="card shadow">
-
-            <div class="card-header">
-                <h4>⭐ Average Behavior Scores</h4>
-            </div>
-
-            <div class="card-body">
-
-                <canvas id="behaviorChart"></canvas>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
 {% endblock %}
 
 {% block scripts %}
-
 <script>
-
-new Chart(
-    document.getElementById("attendanceChart"),
-    {
-        type: "pie",
-        data: {
-            labels: ["Present","Absent","Late"],
-            datasets: [{
-                data: {{ attendance_chart|safe }},
-            }]
-        }
-    }
-);
-
-new Chart(
-    document.getElementById("behaviorChart"),
-    {
-        type: "bar",
-        data: {
-            labels: [
-                "Communication",
-                "Confidence",
-                "Creativity",
-                "Teamwork"
-            ],
-            datasets: [{
-                label: "Average Score",
-                data: {{ behavior_chart|safe }},
-            }]
-        },
-        options:{
-            scales:{
-                y:{
-                    beginAtZero:true,
-                    max:5
+    document.addEventListener("DOMContentLoaded", function() {
+        // Attendance Chart
+        const attendanceCtx = document.getElementById("attendanceChart");
+        if (attendanceCtx) {
+            new Chart(attendanceCtx, {
+                type: "doughnut",
+                data: {
+                    labels: ["Kelgan", "Kelmagan", "Kechikkan"],
+                    datasets: [{
+                        data: {{ attendance_chart|safe }},
+                        backgroundColor: ["#198754", "#dc3545", "#ffc107"],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
                 }
-            }
+            });
         }
-    }
-);
 
+        // Behavior Chart
+        const behaviorCtx = document.getElementById("behaviorChart");
+        if (behaviorCtx) {
+            new Chart(behaviorCtx, {
+                type: "bar",
+                data: {
+                    labels: [
+                        "Muloqot",
+                        "Ishonch",
+                        "Ijodkorlik",
+                        "Jamoada ishlash"
+                    ],
+                    datasets: [{
+                        label: "O'rtacha ball",
+                        data: {{ behavior_chart|safe }},
+                        backgroundColor: "#0d6efd",
+                        borderRadius: 8,
+                        barThickness: 35
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 5,
+                            grid: {
+                                borderDash: [4, 4]
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+    });
 </script>
-
 {% endblock %}

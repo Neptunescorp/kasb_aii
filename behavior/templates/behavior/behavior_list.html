@@ -1,83 +1,101 @@
 {% extends "base.html" %}
 
 {% block content %}
+<div class="container-fluid px-0">
 
-<div class="d-flex justify-content-between mb-4">
+    <!-- Sarlavha qismi -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">
+                <i class="fa-solid fa-star text-primary me-2"></i> Kasbga moyilligini 
+            </h2>
+            <p class="text-muted small mb-0">Bolaning xulq-atvori, rivojlanish ko'rsatkichlarini,qaysi kasbga moyilligini qayd etish yoki tahrirlash.</p>
+        </div>
 
-    <h2>Behavior Evaluations</h2>
+        {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+            <a href="{% url 'behavior_add' %}" class="btn btn-primary rounded-pill px-4 shadow-sm fw-medium d-inline-flex align-items-center gap-2">
+                <i class="fa-solid fa-plus"></i> Yangi baholash
+            </a>
+        {% endif %}
+    </div>
 
-    <a href="{% url 'behavior_add' %}" class="btn btn-success">
-        ➕ New Evaluation
-    </a>
+    <!-- Jadval kartasi -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-uppercase fs-7 text-secondary fw-bold border-bottom">
+                    <tr>
+                        <th class="py-3 px-4">Bola</th>
+                        <th class="py-3 px-3">O'qituvchi</th>
+                        <th class="py-3 px-3">Sana</th>
+                        <th class="py-3 px-3">Muloqot</th>
+                        <th class="py-3 px-3">Ishonch</th>
+                        <th class="py-3 px-3">Ijodkorlik</th>
+                        {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+                            <th class="py-3 px-4 text-end">Amallar</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for behavior in behaviors %}
+                        <tr>
+                            <td class="py-3 px-4 fw-semibold text-dark">
+                                <i class="fa-solid fa-child me-2 text-primary"></i> {{ behavior.student }}
+                            </td>
+                            <td class="py-3 px-3 text-muted small">
+                                <span class="badge bg-light text-secondary border fw-normal px-2.5 py-1.5 rounded-pill">
+                                    <i class="fa-regular fa-user me-1"></i> {{ behavior.teacher }}
+                                </span>
+                            </td>
+                            <td class="py-3 px-3 text-muted small">
+                                <i class="fa-regular fa-calendar-days me-1 text-secondary"></i> {{ behavior.date|date:"d M Y" }}
+                            </td>
+                            <td class="py-3 px-3 fw-medium text-dark">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-2.5 py-1 rounded-pill">
+                                    {{ behavior.communication }}/5
+                                </span>
+                            </td>
+                            <td class="py-3 px-3 fw-medium text-dark">
+                                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-2.5 py-1 rounded-pill">
+                                    {{ behavior.confidence }}/5
+                                </span>
+                            </td>
+                            <td class="py-3 px-3 fw-medium text-dark">
+                                <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 px-2.5 py-1 rounded-pill">
+                                    {{ behavior.creativity }}/5
+                                </span>
+                            </td>
+
+                            {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+                                <td class="py-3 px-4 text-end">
+                                    <div class="d-flex justify-content-end gap-1 flex-wrap">
+                                        <a href="{% url 'behavior_edit' behavior.pk %}" class="btn btn-outline-warning btn-sm rounded-pill px-3 fw-medium d-inline-flex align-items-center gap-1">
+                                            <i class="fa-solid fa-pen-to-square"></i> Tahrirlash
+                                        </a>
+                                        <a href="{% url 'behavior_analysis' behavior.student.id %}" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-medium d-inline-flex align-items-center gap-1">
+                                            <i class="fa-solid fa-robot"></i> AI Tahlil
+                                        </a>
+                                        <a href="{% url 'behavior_delete' behavior.pk %}" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-medium d-inline-flex align-items-center gap-1">
+                                            <i class="fa-solid fa-trash-can"></i> O'chirish
+                                        </a>
+                                    </div>
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="{% if request.user.role == 'ADMIN' or request.user.role == 'TEACHER' %}7{% else %}6{% endif %}" class="text-center py-5">
+                                <div class="text-muted py-4">
+                                    <i class="fa-regular fa-folder-open fs-1 mb-3 text-secondary opacity-50"></i>
+                                    <p class="mb-0 fw-medium">Hozircha baholashlar mavjud emas.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 
 </div>
-
-<table class="table table-striped">
-
-    <thead>
-
-        <tr>
-
-            <th>Student</th>
-            <th>Teacher</th>
-            <th>Date</th>
-            <th>Communication</th>
-            <th>Confidence</th>
-            <th>Creativity</th>
-            <th>Actions</th>
-
-        </tr>
-
-    </thead>
-
-    <tbody>
-
-    {% for behavior in behaviors %}
-
-        <tr>
-
-            <td>{{ behavior.student }}</td>
-            <td>{{ behavior.teacher }}</td>
-            <td>{{ behavior.date }}</td>
-
-            <td>{{ behavior.communication }}/5</td>
-            <td>{{ behavior.confidence }}/5</td>
-            <td>{{ behavior.creativity }}/5</td>
-
-            <td>
-
-                <a href="{% url 'behavior_edit' behavior.pk %}"
-                   class="btn btn-warning btn-sm">
-                    Edit
-                </a>
-            
-                <a href="{% url 'behavior_analysis' behavior.student.id %}"
-                   class="btn btn-primary btn-sm">
-                    🤖 AI Analysis
-                </a>
-            
-                <a href="{% url 'behavior_delete' behavior.pk %}"
-                   class="btn btn-danger btn-sm">
-                    Delete
-                </a>
-            
-            </td>
-        </tr>
-
-    {% empty %}
-
-        <tr>
-
-            <td colspan="7">
-                No evaluations found.
-            </td>
-
-        </tr>
-
-    {% endfor %}
-
-    </tbody>
-
-</table>
-
 {% endblock %}

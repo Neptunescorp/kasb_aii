@@ -24,10 +24,13 @@ class TeacherListView(ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+
         context["total_teachers"] = Teacher.objects.count()
+
         context["active_teachers"] = Teacher.objects.filter(
             is_active=True
         ).count()
+
         return context
 
 
@@ -37,8 +40,10 @@ class TeacherDetailView(DetailView):
     template_name = "teachers/teacher_detail.html"
 
 
+
 @method_decorator(teacher_required, name="dispatch")
 class TeacherCreateView(CreateView):
+
     model = Teacher
 
     fields = [
@@ -59,29 +64,57 @@ class TeacherCreateView(CreateView):
     template_name = "teachers/teacher_form.html"
     success_url = reverse_lazy("teacher_list")
 
+
+    def get_form(self, form_class=None):
+
+        form = super().get_form(form_class)
+
+        form.fields["first_name"].label = "Ism"
+        form.fields["last_name"].label = "Familiya"
+        form.fields["gender"].label = "Jinsi"
+        form.fields["email"].label = "Email"
+        form.fields["phone"].label = "Telefon raqami"
+        form.fields["address"].label = "Manzil"
+        form.fields["qualification"].label = "Mutaxassisligi"
+        form.fields["experience"].label = "Tajriba (yil)"
+        form.fields["salary"].label = "Oylik maosh"
+        form.fields["photo"].label = "Rasm"
+        form.fields["joining_date"].label = "Ish boshlagan sana"
+        form.fields["is_active"].label = "Faol"
+
+        return form
+
+
+
     def form_valid(self, form):
 
         first_name = form.cleaned_data["first_name"]
         last_name = form.cleaned_data["last_name"]
         email = form.cleaned_data["email"]
 
-        # Generate username
+
         username = (
             first_name.lower() +
             last_name.lower()
         )
 
-        # Make username unique
+
         counter = 1
 
         while User.objects.filter(username=username).exists():
-            username = f"{first_name.lower()}{last_name.lower()}{counter}"
+
+            username = (
+                f"{first_name.lower()}"
+                f"{last_name.lower()}"
+                f"{counter}"
+            )
+
             counter += 1
 
-        # Default password
+
         password = "Teacher123"
 
-        # Create login account
+
         user = User.objects.create_user(
             username=username,
             email=email,
@@ -91,24 +124,29 @@ class TeacherCreateView(CreateView):
             role=User.TEACHER,
         )
 
-        # Link Teacher -> User
+
         form.instance.user = user
+
 
         messages.success(
             self.request,
             f"""
-Teacher account created!
+O'qituvchi akkaunti yaratildi!
 
-Username: {username}
-Password: {password}
+Login: {username}
+Parol: {password}
             """,
         )
+
 
         return super().form_valid(form)
 
 
+
+
 @method_decorator(teacher_required, name="dispatch")
 class TeacherUpdateView(UpdateView):
+
     model = Teacher
 
     fields = [
@@ -130,8 +168,31 @@ class TeacherUpdateView(UpdateView):
     success_url = reverse_lazy("teacher_list")
 
 
+    def get_form(self, form_class=None):
+
+        form = super().get_form(form_class)
+
+        form.fields["first_name"].label = "Ism"
+        form.fields["last_name"].label = "Familiya"
+        form.fields["gender"].label = "Jinsi"
+        form.fields["email"].label = "Email"
+        form.fields["phone"].label = "Telefon raqami"
+        form.fields["address"].label = "Manzil"
+        form.fields["qualification"].label = "Mutaxassisligi"
+        form.fields["experience"].label = "Tajriba (yil)"
+        form.fields["salary"].label = "Oylik maosh"
+        form.fields["photo"].label = "Rasm"
+        form.fields["joining_date"].label = "Ish boshlagan sana"
+        form.fields["is_active"].label = "Faol"
+
+        return form
+
+
+
+
 @method_decorator(teacher_required, name="dispatch")
 class TeacherDeleteView(DeleteView):
+
     model = Teacher
     template_name = "teachers/teacher_delete.html"
     success_url = reverse_lazy("teacher_list")

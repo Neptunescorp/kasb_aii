@@ -1,38 +1,68 @@
 {% extends "base.html" %}
 
 {% block content %}
+<div class="container-fluid px-0">
 
-<div class="card shadow">
-
-    <div class="card-header bg-primary text-white">
-        <h2>🤖 AI Progress Report</h2>
+    <!-- Sarlavha qismi -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">
+                <i class="fa-solid fa-robot text-primary me-2"></i> Sun'iy intellekt taraqqiyot hisoboti
+            </h2>
+            <p class="text-muted small mb-0">Baholash natijalari asosida sun'iy intellekt tomonidan tayyorlangan maxsus hisobot.</p>
+        </div>
+        <a href="{% url 'behavior_list' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+            <i class="fa-solid fa-arrow-left me-1"></i> Orqaga qaytish
+        </a>
     </div>
 
-    <div class="card-body">
+    <!-- Asosiy karta -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white mb-4">
+        <div class="card-header bg-primary text-white p-4 border-0 d-flex align-items-center gap-2">
+            <i class="fa-solid fa-file-lines fs-4"></i>
+            <h4 class="fw-bold mb-0">Hisobot tafsilotlari</h4>
+        </div>
+        
+        <div class="card-body p-4 p-md-5">
+            <div class="row g-4 mb-4 pb-4 border-bottom">
+                <div class="col-md-4">
+                    <span class="d-block text-secondary small fw-semibold text-uppercase mb-1">Bola</span>
+                    <span class="fw-bold text-dark fs-5">
+                        <i class="fa-solid fa-child text-primary me-1"></i> {{ behavior.student }}
+                    </span>
+                </div>
+                <div class="col-md-4">
+                    <span class="d-block text-secondary small fw-semibold text-uppercase mb-1">O'qituvchi</span>
+                    <span class="badge bg-light text-secondary border fw-normal px-3 py-2 rounded-pill fs-6">
+                        <i class="fa-regular fa-user me-1"></i> {{ behavior.teacher }}
+                    </span>
+                </div>
+                <div class="col-md-4">
+                    <span class="d-block text-secondary small fw-semibold text-uppercase mb-1">Sana</span>
+                    <span class="fw-medium text-dark fs-6">
+                        <i class="fa-regular fa-calendar-days me-1 text-secondary"></i> {{ behavior.date|date:"d M Y" }}
+                    </span>
+                </div>
+            </div>
 
-        <h4>Student</h4>
-        <p>{{ behavior.student }}</p>
+            <!-- Hisobot matni -->
+            <div class="mb-4">
+                <h5 class="fw-bold text-dark mb-3">
+                    <i class="fa-solid fa-sparkles text-warning me-2"></i> Yaratilgan hisobot
+                </h5>
+                <div class="p-4 bg-light rounded-4 text-dark" style="font-family: 'Inter', sans-serif; line-height: 1.7;">
+                    <pre style="white-space: pre-wrap; font-family: inherit; margin-bottom: 0;" class="text-dark">{{ behavior.ai_report }}</pre>
+                </div>
+            </div>
 
-        <h4>Teacher</h4>
-        <p>{{ behavior.teacher }}</p>
-
-        <h4>Date</h4>
-        <p>{{ behavior.date }}</p>
-
-        <hr>
-
-        <h4>Generated Report</h4>
-
-        <pre style="white-space: pre-wrap; font-family: inherit;">
-{{ behavior.ai_report }}
-        </pre>
-
-        <a href="{% url 'behavior_list' %}" class="btn btn-secondary">
-            Back
-        </a>
-
+            <!-- Orqaga qaytish tugmasi -->
+            <div class="d-flex justify-content-end pt-3 border-top">
+                <a href="{% url 'behavior_list' %}" class="btn btn-light border px-4 py-2 rounded-pill fw-medium">
+                    <i class="fa-solid fa-arrow-left me-1"></i> Orqaga
+                </a>
+            </div>
+        </div>
     </div>
 
 </div>
-
 {% endblock %}

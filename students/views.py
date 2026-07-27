@@ -70,6 +70,7 @@ class StudentUpdateView(UpdateView):
         "parent_name",
         "parent_phone",
         "address",
+        "classroom",
         "photo",
         "is_active",
     ]

@@ -1,120 +1,125 @@
 {% extends "base.html" %}
 
 {% block content %}
+<div class="container-fluid px-0">
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>🎓 Student Management</h2>
+    <!-- Sarlavha va qo'shish tugmasi -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">
+                <i class="fa-solid fa-child text-primary me-2"></i> Tarbiyalanuvchilar
+            </h2>
+            <p class="text-muted small mb-0">Bog'chadagi barcha bolalar ro'yxati va ularning ko'rsatkichlari.</p>
+        </div>
 
-    <a href="{% url 'student_add' %}" class="btn btn-success">
-        ➕ Add Student
-    </a>
-</div>
+        {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+            <a href="{% url 'student_add' %}" class="btn btn-primary rounded-pill px-4 shadow-sm fw-medium d-inline-flex align-items-center gap-2">
+                <i class="fa-solid fa-plus"></i> Yangi bola qo'shish
+            </a>
+        {% endif %}
+    </div>
 
-<div class="row mb-4">
+    <!-- Statistik kartochkalar -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle fs-4" style="width: 50px; height: 50px;">
+                        <i class="fa-solid fa-children"></i>
+                    </div>
+                    <div>
+                        <span class="text-secondary small fw-semibold text-uppercase">Jami bolalar</span>
+                        <h3 class="fw-bold text-dark mb-0">{{ total_students }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    <div class="col-md-3">
-        <div class="card text-bg-primary shadow">
-            <div class="card-body text-center">
-                <h5>Total Students</h5>
-                <h2>{{ total_students }}</h2>
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success rounded-circle fs-4" style="width: 50px; height: 50px;">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div>
+                        <span class="text-secondary small fw-semibold text-uppercase">Faol tarbiyalanuvchilar</span>
+                        <h3 class="fw-bold text-dark mb-0">{{ active_students }}</h3>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="col-md-3">
-        <div class="card text-bg-success shadow">
-            <div class="card-body text-center">
-                <h5>Active Students</h5>
-                <h2>{{ active_students }}</h2>
-            </div>
-        </div>
-    </div>
-
-</div>
-
-<div class="card shadow">
-
-    <div class="card-body">
-
-        <table class="table table-striped table-hover align-middle">
-
-            <thead class="table-dark">
-
-                <tr>
-                    <th>Photo</th>
-                    <th>Name</th>
-                    <th>Parent</th>
-                    <th>Phone</th>
-                    <th>Actions</th>
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-            {% for student in students %}
-
-                <tr>
-
-                    <td>
-
-                        {% if student.photo %}
-                            <img src="{{ student.photo.url }}"
-                                 width="60"
-                                 height="60"
-                                 class="rounded-circle">
-                        {% else %}
-                            No Photo
+    <!-- Jadval kartasi -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-uppercase fs-7 text-secondary fw-bold border-bottom">
+                    <tr>
+                        <th class="py-3 px-4">Rasm</th>
+                        <th class="py-3 px-3">Ismi va familiyasi</th>
+                        <th class="py-3 px-3">Ota-ona (Vasiy)</th>
+                        <th class="py-3 px-3">Telefon raqami</th>
+                        {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+                            <th class="py-3 px-4 text-end">Amallar</th>
                         {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                        <tr>
+                            <td class="py-3 px-4">
+                                {% if student.photo %}
+                                    <img src="{{ student.photo.url }}" width="45" height="45" class="rounded-circle object-fit-cover shadow-sm border">
+                                {% else %}
+                                    <div class="d-inline-flex align-items-center justify-content-center bg-light text-secondary rounded-circle border" style="width: 45px; height: 45px;">
+                                        <i class="fa-solid fa-child"></i>
+                                    </div>
+                                {% endif %}
+                            </td>
+                            <td class="py-3 px-3 fw-semibold text-dark">
+                                <a href="{% url 'student_detail' student.pk %}" class="text-decoration-none text-dark hover-primary">
+                                    {{ student.first_name }} {{ student.last_name }}
+                                </a>
+                            </td>
+                            <td class="py-3 px-3 text-muted">
+                                <i class="fa-solid fa-user-tie me-1 text-secondary"></i> {{ student.parent_name|default:"-" }}
+                            </td>
+                            <td class="py-3 px-3 text-muted small">
+                                {% if student.parent_phone %}
+                                    <i class="fa-solid fa-phone me-1 text-secondary"></i> {{ student.parent_phone }}
+                                {% else %}
+                                    <span class="text-secondary">-</span>
+                                {% endif %}
+                            </td>
 
-                    </td>
-
-                    <td>
-
-                        <a href="{% url 'student_detail' student.pk %}">
-                            {{ student.first_name }} {{ student.last_name }}
-                        </a>
-
-                    </td>
-
-                    <td>{{ student.parent_name }}</td>
-
-                    <td>{{ student.parent_phone }}</td>
-
-                    <td>
-
-                        <a href="{% url 'student_edit' student.pk %}"
-                           class="btn btn-warning btn-sm">
-                            Edit
-                        </a>
-
-                        <a href="{% url 'student_delete' student.pk %}"
-                           class="btn btn-danger btn-sm">
-                            Delete
-                        </a>
-
-                    </td>
-
-                </tr>
-
-            {% empty %}
-
-                <tr>
-
-                    <td colspan="5" class="text-center">
-                        No students found.
-                    </td>
-
-                </tr>
-
-            {% endfor %}
-
-            </tbody>
-
-        </table>
-
+                            {% if request.user.role == "ADMIN" or request.user.role == "TEACHER" %}
+                                <td class="py-3 px-4 text-end">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a href="{% url 'student_edit' student.pk %}" class="btn btn-outline-warning btn-sm rounded-pill px-3 fw-medium d-inline-flex align-items-center gap-1">
+                                            <i class="fa-solid fa-pen-to-square"></i> Tahrirlash
+                                        </a>
+                                        <a href="{% url 'student_delete' student.pk %}" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-medium d-inline-flex align-items-center gap-1">
+                                            <i class="fa-solid fa-trash-can"></i> O'chirish
+                                        </a>
+                                    </div>
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="{% if request.user.role == 'ADMIN' or request.user.role == 'TEACHER' %}5{% else %}4{% endif %}" class="text-center py-5">
+                                <div class="text-muted py-4">
+                                    <i class="fa-regular fa-folder-open fs-1 mb-3 text-secondary opacity-50"></i>
+                                    <p class="mb-0 fw-medium">Hozircha tarbiyalanuvchilar topilmadi.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 
 </div>
-
 {% endblock %}
